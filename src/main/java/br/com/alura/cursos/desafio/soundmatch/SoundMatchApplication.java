@@ -1,13 +1,18 @@
-package br.com.alura.cursos.desafio.sound_match;
+package br.com.alura.cursos.desafio.soundmatch;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import br.com.alura.cursos.desafio.sound_match.infra.OpenAIConnection;
-
 @SpringBootApplication
 public class SoundMatchApplication implements CommandLineRunner {
+
+	private final String audioDBURL;
+
+	public SoundMatchApplication(@Value("${audiodb.api.url}") String audioDBURL) {
+		this.audioDBURL = audioDBURL;
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(SoundMatchApplication.class, args);
@@ -15,8 +20,7 @@ public class SoundMatchApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
+		new Menu(audioDBURL).show();
 
-		new OpenAIConnection().connect();
-		
 	}
 }

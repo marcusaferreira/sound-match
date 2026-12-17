@@ -1,4 +1,4 @@
-package br.com.alura.cursos.desafio.sound_match.infra;
+package br.com.alura.cursos.desafio.soundmatch.infra.client.openai;
 
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
@@ -10,11 +10,10 @@ public class OpenAIConnection {
     public final void connect() {
         OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
-        ResponseCreateParams params =
-                ResponseCreateParams.builder().input("Say this is a test")
-                        .model("gpt-6.3-astra")
-                        .maxOutputTokens(1000)
-                        .build();
+        ResponseCreateParams params = ResponseCreateParams.builder().input("Say this is a test")
+                .model("gpt-6.3-astra")
+                .maxOutputTokens(1000)
+                .build();
 
         Response response = client.responses().create(params);
         for (var item : response.outputOrThrow()) {
