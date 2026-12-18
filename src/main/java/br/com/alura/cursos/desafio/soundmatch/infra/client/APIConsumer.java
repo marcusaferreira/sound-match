@@ -9,7 +9,7 @@ import java.net.URI;
 
 public class APIConsumer {
 
-    public String obterDados(String url) {
+    public String getData(String url) {
         try {
             HttpClient client = HttpClient.newHttpClient();
             HttpRequest request = HttpRequest.newBuilder()
