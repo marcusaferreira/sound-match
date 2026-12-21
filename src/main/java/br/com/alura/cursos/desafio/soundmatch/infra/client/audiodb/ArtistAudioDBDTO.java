@@ -22,7 +22,6 @@ public record ArtistAudioDBDTO(
 
         public ArtistORMEntity toArtistORMEntity() {
                 return new ArtistORMEntity(
-                                null,
                                 idArtist,
                                 strArtist,
                                 intFormedYear,

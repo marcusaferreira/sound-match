@@ -5,6 +5,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import java.util.UUID;
+
 import br.com.alura.cursos.desafio.soundmatch.domain.Artist;
 import br.com.alura.cursos.desafio.soundmatch.domain.ArtistType;
 import jakarta.persistence.Column;
@@ -37,6 +40,25 @@ public class ArtistORMEntity {
     private ArtistType artistType;
 
     public ArtistORMEntity() {
+    }
+
+    public ArtistORMEntity(String idArtist, String name, Integer formedYear, Integer bornYear,
+            String biography, String style, String genre, String website, String gender, Integer members,
+            String country, String artistThumb, ArtistType artistType) {
+        this.id = UUID.randomUUID().toString();
+        this.idArtist = idArtist;
+        this.name = name;
+        this.formedYear = formedYear;
+        this.bornYear = bornYear;
+        this.biography = biography;
+        this.style = style;
+        this.genre = genre;
+        this.website = website;
+        this.gender = gender;
+        this.members = members;
+        this.country = country;
+        this.artistThumb = artistThumb;
+        this.artistType = artistType;
     }
 
     public ArtistORMEntity(String id, String idArtist, String name, Integer formedYear, Integer bornYear,
@@ -112,6 +134,10 @@ public class ArtistORMEntity {
 
     public ArtistType getArtistType() {
         return artistType;
+    }
+
+    public void setIdArtist(String idArtist) {
+        this.idArtist = idArtist;
     }
 
     public Artist toDomain() {
