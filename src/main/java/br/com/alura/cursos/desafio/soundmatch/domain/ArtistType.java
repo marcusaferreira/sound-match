@@ -1,4 +1,4 @@
-package br.com.alura.cursos.desafio.soundmatch.infra.orm.entities;
+package br.com.alura.cursos.desafio.soundmatch.domain;
 
 /**
  * ArtistType

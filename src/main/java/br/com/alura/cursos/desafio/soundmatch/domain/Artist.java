@@ -1,0 +1,88 @@
+package br.com.alura.cursos.desafio.soundmatch.domain;
+
+public class Artist {
+
+    private String id;
+    private String name;
+    private Integer formedYear;
+    private Integer bornYear;
+    private String biography;
+    private String style;
+    private String genre;
+    private String website;
+    private String gender;
+    private Integer members;
+    private String country;
+    private String artistThumb;
+    private ArtistType artistType;
+
+    public Artist(String id, String name, Integer formedYear, Integer bornYear, String biography, String style,
+            String genre, String website, String gender, Integer members, String country, String artistThumb,
+            ArtistType artistType) {
+        this.id = id;
+        this.name = name;
+        this.formedYear = formedYear;
+        this.bornYear = bornYear;
+        this.biography = biography;
+        this.style = style;
+        this.genre = genre;
+        this.website = website;
+        this.gender = gender;
+        this.members = members;
+        this.country = country;
+        this.artistThumb = artistThumb;
+        this.artistType = artistType;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Integer getFormedYear() {
+        return formedYear;
+    }
+
+    public Integer getBornYear() {
+        return bornYear;
+    }
+
+    public String getBiography() {
+        return biography;
+    }
+
+    public String getStyle() {
+        return style;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public Integer getMembers() {
+        return members;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public String getArtistThumb() {
+        return artistThumb;
+    }
+
+    public ArtistType getArtistType() {
+        return artistType;
+    }
+}

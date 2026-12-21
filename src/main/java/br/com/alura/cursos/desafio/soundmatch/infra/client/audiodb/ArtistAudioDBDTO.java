@@ -1,7 +1,7 @@
 package br.com.alura.cursos.desafio.soundmatch.infra.client.audiodb;
 
+import br.com.alura.cursos.desafio.soundmatch.domain.ArtistType;
 import br.com.alura.cursos.desafio.soundmatch.infra.orm.entities.ArtistORMEntity;
-import br.com.alura.cursos.desafio.soundmatch.infra.orm.entities.ArtistType;
 
 /**
  * ArtistAudioDBDTO

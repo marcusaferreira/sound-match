@@ -1,8 +1,12 @@
 package br.com.alura.cursos.desafio.soundmatch.infra.orm.entities;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import br.com.alura.cursos.desafio.soundmatch.domain.Artist;
+import br.com.alura.cursos.desafio.soundmatch.domain.ArtistType;
 import jakarta.persistence.Column;
 
 @Entity
@@ -28,6 +32,8 @@ public class ArtistORMEntity {
     private Integer members;
     private String country;
     private String artistThumb;
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private ArtistType artistType;
 
     public ArtistORMEntity() {
@@ -106,6 +112,41 @@ public class ArtistORMEntity {
 
     public ArtistType getArtistType() {
         return artistType;
+    }
+
+    public Artist toDomain() {
+        return new Artist(
+                this.id,
+                this.name,
+                this.formedYear,
+                this.bornYear,
+                this.biography,
+                this.style,
+                this.genre,
+                this.website,
+                this.gender,
+                this.members,
+                this.country,
+                this.artistThumb,
+                this.artistType);
+    }
+
+    public static ArtistORMEntity fromDomain(Artist artist) {
+        return new ArtistORMEntity(
+                artist.getId(),
+                "",
+                artist.getName(),
+                artist.getFormedYear(),
+                artist.getBornYear(),
+                artist.getBiography(),
+                artist.getStyle(),
+                artist.getGenre(),
+                artist.getWebsite(),
+                artist.getGender(),
+                artist.getMembers(),
+                artist.getCountry(),
+                artist.getArtistThumb(),
+                artist.getArtistType());
     }
 
     public String toString() {
